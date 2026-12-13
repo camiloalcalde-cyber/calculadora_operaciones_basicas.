@@ -1,0 +1,5 @@
+Validación realizada al preparar el proyecto:
+- main.py: compilación sintáctica correcta con Python.
+- Se han normalizado los caracteres de formato que venían escapados en el código compartido.
+- La interfaz gráfica no se ha abierto en este entorno; debe probarse en el computador del estudiante.
+- El repositorio remoto debe crearse desde la cuenta del grupo y requiere iniciar sesión/autorización en GitHub.
