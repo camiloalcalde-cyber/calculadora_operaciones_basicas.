@@ -154,7 +154,7 @@ ttk.Label(
 
 ttk.Label(
     marco,
-    text="Realiza operaciones aritméticas sencillas",
+    text="Realiza cinco operaciones aritméticas",
     style="Normal.TLabel"
 ).pack(pady=(0, 12))
 
