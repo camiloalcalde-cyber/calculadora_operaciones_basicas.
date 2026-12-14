@@ -31,3 +31,4 @@ En algunos equipos puede ser necesario usar `python3 main.py` o `py main.py`.
 ## Proyecto académico
 
 Este proyecto se utiliza como ejemplo práctico para aprender a inicializar un repositorio local y publicarlo en una plataforma de alojamiento de repositorios mediante Git.
+Este proyecto permite practicar el trabajo colaborativo con Git y GitHub.
