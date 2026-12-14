@@ -33,17 +33,39 @@ def calcular():
         if operacion == "Suma (+)":
             resultado = num1 + num2
             simbolo = "+"
+
         elif operacion == "Resta (-)":
             resultado = num1 - num2
             simbolo = "-"
+
         elif operacion == "Multiplicación (*)":
             resultado = num1 * num2
             simbolo = "*"
+
         elif operacion == "División (/)":
             if num2 == 0:
                 raise ValueError("No se puede dividir entre cero.")
+
             resultado = num1 / num2
             simbolo = "/"
+
+        elif operacion == "Potencia (**)":
+            try:
+                resultado = num1 ** num2
+            except ZeroDivisionError:
+                raise ValueError(
+                    "No se puede elevar cero a un exponente negativo."
+                )
+            except OverflowError:
+                raise ValueError("El resultado es demasiado grande.")
+
+            if isinstance(resultado, complex):
+                raise ValueError(
+                    "Esta calculadora no admite resultados complejos."
+                )
+
+            simbolo = "**"
+
         else:
             raise ValueError("Selecciona una operación.")
 
@@ -100,15 +122,18 @@ estilo.configure(
     font=("Arial", 18, "bold"),
     foreground="#1D3557"
 )
+
 estilo.configure(
     "Normal.TLabel",
     font=("Arial", 10)
 )
+
 estilo.configure(
     "Resultado.TLabel",
     font=("Arial", 22, "bold"),
     foreground="#16803C"
 )
+
 estilo.configure(
     "TButton",
     font=("Arial", 9, "bold"),
@@ -163,11 +188,13 @@ combo_operacion = ttk.Combobox(
         "Suma (+)",
         "Resta (-)",
         "Multiplicación (*)",
-        "División (/)"
+        "División (/)",
+        "Potencia (**)"
     ],
     state="readonly",
     font=("Arial", 10)
 )
+
 combo_operacion.current(0)
 combo_operacion.pack(fill="x", ipady=3)
 
@@ -179,14 +206,26 @@ boton_calcular = ttk.Button(
     text="CALCULAR",
     command=calcular
 )
-boton_calcular.pack(side="left", fill="x", expand=True, padx=(0, 5))
+
+boton_calcular.pack(
+    side="left",
+    fill="x",
+    expand=True,
+    padx=(0, 5)
+)
 
 boton_limpiar = ttk.Button(
     marco_botones,
     text="LIMPIAR CAMPOS",
     command=limpiar
 )
-boton_limpiar.pack(side="left", fill="x", expand=True, padx=(5, 0))
+
+boton_limpiar.pack(
+    side="left",
+    fill="x",
+    expand=True,
+    padx=(5, 0)
+)
 
 ttk.Label(
     marco,
@@ -199,6 +238,7 @@ etiqueta_resultado = ttk.Label(
     text="0",
     style="Resultado.TLabel"
 )
+
 etiqueta_resultado.pack(pady=(0, 8))
 
 ttk.Label(
@@ -217,6 +257,7 @@ historial = tk.Text(
     state="disabled",
     wrap="word"
 )
+
 historial.pack(side="left", fill="both", expand=True)
 
 barra = ttk.Scrollbar(
@@ -224,6 +265,7 @@ barra = ttk.Scrollbar(
     orient="vertical",
     command=historial.yview
 )
+
 barra.pack(side="right", fill="y")
 historial.config(yscrollcommand=barra.set)
 
